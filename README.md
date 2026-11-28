@@ -44,7 +44,7 @@ scripts/generate-images.mjs
 - Thông tin cá nhân, hero, About, email, GitHub, CV: `src/data/site.ts`.
 - Card thông tin About, timeline, số liệu: `src/data/about.ts`.
 - Kỹ năng và nhóm kỹ năng: `src/data/skills.ts`.
-- Kỹ năng trên các vòng quỹ đạo quanh ảnh: `src/data/orbitSkills.ts`.
+- Kỹ năng trên các vòng quỹ đạo quanh ảnh: `src/data/orbitSkills.ts`; mỗi item có `{ name, Icon, color }`, trong đó `Icon` là component `react-icons/si` và `color` được truyền vào `--skill-color` của orb.
 - Dự án, tag, link, ảnh, highlights: `src/data/projects.ts`.
 - Ảnh đại diện nguồn nằm ở `avatar.png` ở gốc repo. Sau khi thay ảnh, chạy `npm run generate:images` để tạo lại `public/images/avatar.webp`, ảnh dự án và ảnh OG.
 

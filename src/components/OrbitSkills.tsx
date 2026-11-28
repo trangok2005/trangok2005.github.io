@@ -2,18 +2,6 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  Braces,
-  Cloud,
-  Container,
-  Database,
-  GitBranch,
-  KeyRound,
-  Server,
-  Sparkles,
-  Workflow,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import {
   innerOrbitSkills,
   mobileOrbitSkills,
   outerOrbitSkills,
@@ -21,18 +9,6 @@ import {
 } from '../data/orbitSkills';
 import { site } from '../data/site';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-
-const icons: Record<string, LucideIcon> = {
-  braces: Braces,
-  server: Server,
-  database: Database,
-  key: KeyRound,
-  container: Container,
-  git: GitBranch,
-  workflow: Workflow,
-  cloud: Cloud,
-  sparkles: Sparkles,
-};
 
 const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 const VERTICAL_RATIO = 0.52;
@@ -117,14 +93,13 @@ export default function OrbitSkills() {
         const theta = ((baseAngle + ringAngle) * Math.PI) / 180;
         const isFront = Math.sin(theta) > 0;
         const isHovered = hoveredKeyRef.current === key;
-        const scale = (isFront ? 1 : 0.7) * (isHovered ? 1.2 : 1);
+        const scale = isHovered ? 1.2 : isFront ? 1 : 0.8;
         const x = Math.cos(theta) * radius;
         const y = Math.sin(theta) * verticalRadius + (isFront ? 8 : -8);
 
         node.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-        node.style.opacity = isFront || isHovered ? '1' : '0.5';
+        node.style.opacity = isFront || isHovered ? '1' : '0.6';
         node.style.zIndex = isHovered ? '40' : isFront ? '30' : '10';
-        node.style.filter = isFront || isHovered ? 'none' : 'blur(1px)';
       });
     });
   }, [rings]);
@@ -324,18 +299,18 @@ export default function OrbitSkills() {
             {rings.flatMap((ring) =>
               ring.skills.map((skill) => {
                 const key = `${ring.id}-${skill.name}`;
-                const Icon = icons[skill.icon] ?? Server;
+                const Icon = skill.Icon;
 
                 return (
                   <span key={key} role="listitem" className="contents">
                     <button
                       type="button"
-                      aria-label={`${skill.name} skill`}
-                      className="group/skill pointer-events-auto absolute left-1/2 top-1/2 grid h-10 w-10 place-items-center rounded-full will-change-transform md:h-11 md:w-11"
+                      aria-label={skill.name}
+                      className="group/skill pointer-events-auto absolute left-1/2 top-1/2 grid h-[52px] w-[52px] place-items-center rounded-full will-change-transform md:h-[56px] md:w-[56px]"
                       style={
                         {
-                          transform: 'translate(-50%, -50%) scale(0.7)',
-                          opacity: 0.5,
+                          transform: 'translate(-50%, -50%) scale(0.8)',
+                          opacity: 0.6,
                           zIndex: 10,
                         } as CSSProperties
                       }
@@ -359,8 +334,11 @@ export default function OrbitSkills() {
                       onFocus={() => setHovered(ring.id, key, true)}
                       onBlur={() => setHovered(ring.id, key, false)}
                     >
-                      <span className="skill-orb">
-                        <Icon size={17} className="text-violet-brand" aria-hidden="true" />
+                      <span
+                        className="skill-orb"
+                        style={{ '--skill-color': skill.color } as CSSProperties}
+                      >
+                        <Icon size={isMobile ? 26 : 28} aria-hidden="true" />
                       </span>
                       <span
                         role="tooltip"

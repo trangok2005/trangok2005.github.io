@@ -186,20 +186,21 @@
     height: 100%;
     width: 100%;
     place-items: center;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--skill-color, var(--violet)) 45%, transparent);
     border-radius: 9999px;
-    background: var(--surface);
-    color: var(--violet);
-    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--skill-color, var(--violet)) 14%, rgba(12, 15, 26, 0.7));
+    color: var(--skill-color, var(--violet));
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--skill-color, var(--violet)) 35%, transparent);
     transition:
-      transform 0.2s ease,
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
 
-  .skill-orb:hover {
-    border-color: var(--violet);
-    box-shadow: 0 0 26px -8px var(--violet);
+  .skill-orb:hover,
+  button:focus-visible > .skill-orb {
+    border-color: color-mix(in srgb, var(--skill-color, var(--violet)) 65%, transparent);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--skill-color, var(--violet)) 60%, transparent);
   }
 
   .skip-link {
