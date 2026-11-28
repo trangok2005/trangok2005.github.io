@@ -86,7 +86,7 @@ export default function OrbitSkills() {
   const parallaxCurrentRef = useRef({ x: 0, y: 0 });
   const frameRef = useRef<number | null>(null);
   const visibleRef = useRef(true);
-  const pageVisibleRef = useRef(typeof document === 'undefined' || !document.hidden);
+  const pageVisibleRef = useRef(true);
 
   const renderFrame = useCallback(() => {
     const size = sizeRef.current;
@@ -346,8 +346,16 @@ export default function OrbitSkills() {
                           iconRefs.current.delete(key);
                         }
                       }}
-                      onPointerEnter={() => setHovered(ring.id, key, true)}
-                      onPointerLeave={() => setHovered(ring.id, key, false)}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === 'mouse') {
+                          setHovered(ring.id, key, true);
+                        }
+                      }}
+                      onPointerLeave={(event) => {
+                        if (event.pointerType === 'mouse') {
+                          setHovered(ring.id, key, false);
+                        }
+                      }}
                       onFocus={() => setHovered(ring.id, key, true)}
                       onBlur={() => setHovered(ring.id, key, false)}
                     >
