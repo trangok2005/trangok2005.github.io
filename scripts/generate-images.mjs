@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -8,10 +9,12 @@ const output = (relativePath) => path.join(root, 'public', relativePath);
 await mkdir(path.dirname(output('images/avatar.webp')), { recursive: true });
 await mkdir(path.dirname(output('projects/hoanh-thanh.webp')), { recursive: true });
 
-await sharp(path.join(root, 'avatar.png'))
-  .resize(720, 720, { fit: 'cover', position: 'attention' })
-  .webp({ quality: 84 })
-  .toFile(output('images/avatar.webp'));
+if (existsSync(path.join(root, 'avatar.png'))) {
+  await sharp(path.join(root, 'avatar.png'))
+    .resize(720, 720, { fit: 'cover', position: 'attention' })
+    .webp({ quality: 84 })
+    .toFile(output('images/avatar.webp'));
+}
 
 const projectPreview = (from, to, accent, variant) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
@@ -89,10 +92,30 @@ const lmsVariant = (accent, from, to) => `
   <rect x="500" y="408" width="220" height="12" rx="6" fill="#ffffff" opacity="0.14"/>
   <rect x="500" y="436" width="104" height="16" rx="8" fill="url(#accent)"/>`;
 
+const reviewerVariant = (accent, from, to) => `
+  <rect x="128" y="196" width="470" height="266" rx="22" fill="#ffffff" opacity="0.045" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="156" y="222" width="92" height="12" rx="6" fill="${from}"/>
+  <rect x="266" y="222" width="120" height="12" rx="6" fill="#ffffff" opacity="0.16"/>
+  <rect x="156" y="262" width="300" height="10" rx="5" fill="#ffffff" opacity="0.18"/>
+  <rect x="156" y="286" width="220" height="10" rx="5" fill="#ffffff" opacity="0.12"/>
+  <rect x="156" y="310" width="272" height="10" rx="5" fill="#ffffff" opacity="0.18"/>
+  <rect x="156" y="334" width="180" height="10" rx="5" fill="#ffffff" opacity="0.12"/>
+  <rect x="156" y="358" width="248" height="10" rx="5" fill="#ffffff" opacity="0.18"/>
+  <rect x="156" y="392" width="250" height="44" rx="12" fill="${to}" opacity="0.14" stroke="${to}" stroke-opacity="0.5"/>
+  <rect x="174" y="406" width="130" height="10" rx="5" fill="${to}"/>
+  <rect x="174" y="422" width="180" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="624" y="196" width="208" height="266" rx="22" fill="url(#soft)" stroke="${accent}" stroke-opacity="0.35"/>
+  <circle cx="728" cy="278" r="46" fill="none" stroke="${accent}" stroke-width="10" opacity="0.28"/>
+  <circle cx="728" cy="278" r="46" fill="none" stroke="url(#accent)" stroke-width="10" stroke-dasharray="210 80" transform="rotate(-90 728 278)"/>
+  <rect x="648" y="356" width="160" height="12" rx="6" fill="#ffffff" opacity="0.28"/>
+  <rect x="648" y="384" width="120" height="10" rx="5" fill="#ffffff" opacity="0.16"/>
+  <rect x="648" y="416" width="88" height="16" rx="8" fill="url(#accent)"/>`;
+
 const previews = [
   ['hoanh-thanh.webp', '#5b50d6', '#3b7fc4', '#0f8a83', counterVariant],
   ['semantic-job.webp', '#5b50d6', '#0f8a83', '#3b7fc4', semanticVariant],
   ['lms.webp', '#0f8a83', '#3b7fc4', '#5b50d6', lmsVariant],
+  ['ai-code-reviewer.webp', '#3b7fc4', '#5b50d6', '#0f8a83', reviewerVariant],
 ];
 
 for (const [fileName, from, to, accent, variant] of previews) {
@@ -116,7 +139,7 @@ const ogSvg = `
   <rect width="1200" height="630" fill="url(#bg)"/>
   <circle cx="1050" cy="80" r="280" fill="#5b50d6" opacity="0.2"/>
   <circle cx="110" cy="590" r="240" fill="#0f8a83" opacity="0.2"/>
-  <text x="90" y="180" font-family="Arial, sans-serif" font-size="30" fill="#a3abc2">Backend Developer Intern</text>
+  <text x="90" y="180" font-family="Arial, sans-serif" font-size="30" fill="#a3abc2">Software Engineer Intern</text>
   <text x="90" y="300" font-family="Arial, sans-serif" font-size="86" font-weight="bold" fill="url(#brand)">Tran Van Trang</text>
   <text x="90" y="370" font-family="Arial, sans-serif" font-size="30" fill="#eef1fa">REST APIs · RBAC · Async processing · AI integration</text>
   <rect x="90" y="430" width="300" height="6" rx="3" fill="url(#brand)"/>

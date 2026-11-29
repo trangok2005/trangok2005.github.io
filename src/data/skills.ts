@@ -16,6 +16,8 @@ export const skillGroups: readonly SkillGroup[] = [
     icon: 'server',
     skills: [
       { name: 'Python', level: 'Used in projects', icon: 'braces' },
+      { name: 'JavaScript', level: 'Used in projects', icon: 'code' },
+      { name: 'TypeScript', level: 'Used in projects', icon: 'code' },
       { name: 'Django', level: 'Used in projects', icon: 'server' },
       { name: 'Django REST Framework', level: 'Used in projects', icon: 'shield' },
       { name: 'JWT', level: 'Used in projects', icon: 'key' },
@@ -50,16 +52,16 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'GitHub Actions', level: 'Used in projects', icon: 'workflow' },
       { name: 'Postman', level: 'Used in projects', icon: 'send' },
       { name: 'Swagger', level: 'Used in projects', icon: 'file' },
+      { name: 'pytest', level: 'Used in projects', icon: 'test' },
     ],
   },
   {
     title: 'Also used',
     icon: 'layers',
     skills: [
-      { name: 'TypeScript', level: 'Used in projects', icon: 'code' },
       { name: 'Next.js', level: 'Used in projects', icon: 'layers' },
       { name: 'React', level: 'Used in projects', icon: 'atom' },
-      { name: 'React Native', level: 'Used in projects', icon: 'smartphone' },
+      { name: 'React Native (Expo)', level: 'Used in projects', icon: 'smartphone' },
       { name: 'Tailwind CSS', level: 'Used in projects', icon: 'palette' },
       { name: 'Vitest', level: 'Used in projects', icon: 'test' },
     ],

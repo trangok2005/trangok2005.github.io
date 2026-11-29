@@ -27,12 +27,12 @@ export const projects: readonly Project[] = [
     id: 'hoanh-thanh-counter',
     title: 'Hoành Thánh Counter',
     description:
-      'A mobile-first web app I built for my part-time job to close sales shifts: count dishes, log revenue by payment channel, record expenses, generate a report for Zalo, save shifts to the cloud and review daily totals.',
+      'A mobile-first web app I built for my part-time job to close sales shifts: count items sold, log revenue by payment channel, record expenses and cancellations, generate a Zalo report, save shifts to the cloud and review full-day totals.',
     role: 'Sole developer',
     highlights: [
-      'Google OAuth + email allowlist via RPC, with RLS owner/member permissions',
-      'Shift persistence via RPC with optimistic concurrency',
-      'AI vision for order-image scanning with a daily quota',
+      'Google OAuth (PKCE) + email allowlist via RPC, with RLS owner/member permissions',
+      'RPC saves with optimistic concurrency and conflict dialog; drafts stay on device offline',
+      'Vision order scanning with validated images and atomic daily quota consumed only after success',
       'Pure TypeScript domain layer tested with Vitest',
     ],
     tags: ['Next.js 16', 'TypeScript strict', 'Supabase', 'Vercel'],
@@ -51,8 +51,10 @@ export const projects: readonly Project[] = [
     categories: ['Fullstack', 'Backend', 'AI'],
     featured: true,
     badge: 'In real use',
+    usageLine: 'Used by 11 staff · live app is invite-only',
     links: {
       live: 'https://hoanh-thanh-counter.vercel.app/',
+      source: 'https://github.com/trangok2005/hoanh-thanh-counter',
     },
   },
   {
@@ -65,7 +67,7 @@ export const projects: readonly Project[] = [
       'Service-selector-view architecture',
       'Match Score blending vector similarity, skills, experience and education',
       'Semantic search with keyword fallback',
-      'Email state machine, QStash background jobs and GitHub Actions CI',
+      'Email state machine, QStash background jobs, JWT + Google OAuth and GitHub Actions CI',
     ],
     tags: ['Django REST Framework', 'pgvector', 'Gemini API', 'Next.js'],
     stack: [
@@ -82,6 +84,28 @@ export const projects: readonly Project[] = [
     links: {
       live: 'https://it-job-portal-xi.vercel.app',
       source: 'https://github.com/trangok2005/Semantic-Job-Platform',
+    },
+  },
+  {
+    id: 'ai-code-reviewer',
+    title: 'AI Code Reviewer',
+    description:
+      'A Python code-review tool combining Bandit, Ruff, custom AST detectors and an LLM to find, verify and suggest fixes for bugs and security issues. My part was the benchmark suite and the Chrome extension.',
+    role: 'Benchmark & Chrome Extension · Team project',
+    highlights: [
+      'Manifest V3 extension with right-click menu, side panel, GitHub file loading and request cancellation',
+      'Benchmark of 30 labeled Python samples across all five review modes',
+      'Precision, recall, F1 and clean-file false-positive reporting with summary JSON and charts',
+      'Playwright UI tests, prompt-injection scoring and three-layer static + LLM pipeline',
+    ],
+    tags: ['Python', 'Chrome Extension', 'Playwright', 'pytest'],
+    stack: ['JavaScript', 'Chrome Extension (Manifest V3)', 'Playwright', 'Python', 'pytest'],
+    image: '/projects/ai-code-reviewer.webp',
+    imageAlt: 'Illustration of a code review panel with findings and benchmark scores',
+    categories: ['AI'],
+    badge: 'Team project',
+    links: {
+      source: 'https://github.com/kimnganvvv/Toolit_AI-Code-Reviewer',
     },
   },
   {

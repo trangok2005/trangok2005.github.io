@@ -13,7 +13,7 @@ export default function Footer() {
             Have an internship role in mind? <span className="text-violet-brand">Let&apos;s talk.</span>
           </h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
-            Backend Developer Intern · {site.location} · {site.university}
+            {site.role} · {site.location} · {site.university}
           </p>
         </div>
 

@@ -1,6 +1,6 @@
-# Tran Van Trang | Backend Developer Intern Portfolio
+# Tran Van Trang | Software Engineer Intern Portfolio
 
-Portfolio một trang cho sinh viên IT năm 4 đang xin thực tập Backend Developer. Xây bằng Vite + React + TypeScript + Tailwind CSS 4, Framer Motion và Lucide React. Deploy tự động lên GitHub Pages tại https://trangok2005.github.io/.
+Portfolio một trang cho sinh viên IT năm 4 đang xin thực tập Software Engineer. Xây bằng Vite + React + TypeScript + Tailwind CSS 4, Framer Motion và Lucide React. Deploy tự động lên GitHub Pages tại https://trangok2005.github.io/.
 
 ## Chạy locally
 
@@ -52,10 +52,9 @@ Các mục sau đang cố tình ẩn theo yêu cầu, không phải chữ placeh
 
 - LinkedIn: `site.linkedin = null` trong `src/data/site.ts`.
 - Thời gian thực tập: `site.availability = null` trong `src/data/site.ts`.
-- Số liệu staff/shifts của Hoành Thánh Counter: không có trong `src/data/projects.ts`.
-- Source Code của Hoành Thánh Counter: chưa có trong `src/data/projects.ts` (`links.live` đã điền, `links.source` vẫn để trống). Khi có link, thêm `source` vào object này.
+- Source của Hoành Thánh Counter và số liệu 11 staff đã được điền trong `src/data/projects.ts`.
 
-Chỉ điền số liệu/link khi có giá trị thật để tránh hiển thị thông tin không chính xác.
+Chỉ điền số liệu/link khi có giá trị thật để tránh hiển thị thông tin không chính xác. Dữ liệu nguồn (vị trí intern, GPA, kỹ năng, dự án) cần giữ đồng bộ với `src/data/`.
 
 ## Giao diện và hiệu ứng
 

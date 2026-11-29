@@ -13,6 +13,6 @@ export const aboutEducation = {
   period: site.studyPeriod,
 } as const;
 
-export const aboutStats = [{ value: 3, label: 'projects', icon: 'boxes' }] as const;
+export const aboutStats = [{ value: 4, label: 'projects', icon: 'boxes' }] as const;
 
 export const aboutTooling = { label: 'CI/CD', value: 'GitHub Actions', icon: 'workflow' } as const;
